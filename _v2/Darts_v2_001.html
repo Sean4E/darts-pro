@@ -1,0 +1,3528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>DartMaster Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Default Theme - Cosmic Purple (Analogous) */
+            --primary: #8B5CF6;
+            --primary-light: #A78BFA;
+            --primary-dark: #7C3AED;
+            --secondary: #EC4899;
+            --tertiary: #06B6D4;
+            --accent: #F59E0B;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --bg-dark: #0F0A1A;
+            --bg-medium: #1A1225;
+            --bg-light: #251A35;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255,255,255,0.7);
+            --text-muted: rgba(255,255,255,0.4);
+            --glass-bg: rgba(139, 92, 246, 0.1);
+            --glass-border: rgba(139, 92, 246, 0.2);
+            --gradient-primary: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            --gradient-secondary: linear-gradient(135deg, #06B6D4 0%, #8B5CF6 100%);
+            --gradient-accent: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+            --gradient-success: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+            --glow: 0 0 40px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Theme: Ocean Depths (Cool Analogous) */
+        [data-theme="ocean"] {
+            --primary: #0EA5E9;
+            --primary-light: #38BDF8;
+            --primary-dark: #0284C7;
+            --secondary: #06B6D4;
+            --tertiary: #8B5CF6;
+            --accent: #22D3EE;
+            --bg-dark: #0A1628;
+            --bg-medium: #0F1E32;
+            --bg-light: #162844;
+            --glass-bg: rgba(14, 165, 233, 0.1);
+            --glass-border: rgba(14, 165, 233, 0.2);
+            --gradient-primary: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+            --gradient-secondary: linear-gradient(135deg, #8B5CF6 0%, #0EA5E9 100%);
+            --glow: 0 0 40px rgba(14, 165, 233, 0.3);
+        }
+
+        /* Theme: Sunset Fire (Warm Triadic) */
+        [data-theme="sunset"] {
+            --primary: #F97316;
+            --primary-light: #FB923C;
+            --primary-dark: #EA580C;
+            --secondary: #EF4444;
+            --tertiary: #8B5CF6;
+            --accent: #FBBF24;
+            --bg-dark: #1A0F0A;
+            --bg-medium: #251510;
+            --bg-light: #351F18;
+            --glass-bg: rgba(249, 115, 22, 0.1);
+            --glass-border: rgba(249, 115, 22, 0.2);
+            --gradient-primary: linear-gradient(135deg, #F97316 0%, #EF4444 100%);
+            --gradient-secondary: linear-gradient(135deg, #FBBF24 0%, #F97316 100%);
+            --glow: 0 0 40px rgba(249, 115, 22, 0.3);
+        }
+
+        /* Theme: Forest Emerald (Nature Analogous) */
+        [data-theme="forest"] {
+            --primary: #10B981;
+            --primary-light: #34D399;
+            --primary-dark: #059669;
+            --secondary: #06B6D4;
+            --tertiary: #84CC16;
+            --accent: #22D3EE;
+            --bg-dark: #0A1A14;
+            --bg-medium: #0F251C;
+            --bg-light: #183528;
+            --glass-bg: rgba(16, 185, 129, 0.1);
+            --glass-border: rgba(16, 185, 129, 0.2);
+            --gradient-primary: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+            --gradient-secondary: linear-gradient(135deg, #84CC16 0%, #10B981 100%);
+            --glow: 0 0 40px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Theme: Neon Nights (High Contrast Complementary) */
+        [data-theme="neon"] {
+            --primary: #E11D48;
+            --primary-light: #FB7185;
+            --primary-dark: #BE123C;
+            --secondary: #06B6D4;
+            --tertiary: #FBBF24;
+            --accent: #A855F7;
+            --bg-dark: #0A0A0A;
+            --bg-medium: #141414;
+            --bg-light: #1F1F1F;
+            --glass-bg: rgba(225, 29, 72, 0.1);
+            --glass-border: rgba(225, 29, 72, 0.2);
+            --gradient-primary: linear-gradient(135deg, #E11D48 0%, #A855F7 100%);
+            --gradient-secondary: linear-gradient(135deg, #06B6D4 0%, #FBBF24 100%);
+            --glow: 0 0 40px rgba(225, 29, 72, 0.4);
+        }
+
+        /* Theme: Classic Pub (Traditional) */
+        [data-theme="classic"] {
+            --primary: #B45309;
+            --primary-light: #D97706;
+            --primary-dark: #92400E;
+            --secondary: #DC2626;
+            --tertiary: #15803D;
+            --accent: #CA8A04;
+            --bg-dark: #1C1917;
+            --bg-medium: #292524;
+            --bg-light: #3F3A36;
+            --glass-bg: rgba(180, 83, 9, 0.15);
+            --glass-border: rgba(180, 83, 9, 0.25);
+            --gradient-primary: linear-gradient(135deg, #B45309 0%, #DC2626 100%);
+            --gradient-secondary: linear-gradient(135deg, #15803D 0%, #CA8A04 100%);
+            --glow: 0 0 30px rgba(180, 83, 9, 0.3);
+        }
+
+        /* Theme: Midnight Gold (Luxury Split-Complementary) */
+        [data-theme="midnight"] {
+            --primary: #FBBF24;
+            --primary-light: #FCD34D;
+            --primary-dark: #F59E0B;
+            --secondary: #8B5CF6;
+            --tertiary: #EC4899;
+            --accent: #F97316;
+            --bg-dark: #09090B;
+            --bg-medium: #18181B;
+            --bg-light: #27272A;
+            --glass-bg: rgba(251, 191, 36, 0.08);
+            --glass-border: rgba(251, 191, 36, 0.15);
+            --gradient-primary: linear-gradient(135deg, #FBBF24 0%, #F97316 100%);
+            --gradient-secondary: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            --glow: 0 0 40px rgba(251, 191, 36, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: all 0.5s ease;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-orb:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .bg-orb:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            background: var(--secondary);
+            bottom: -50px;
+            right: -50px;
+            animation-delay: -5s;
+        }
+
+        .bg-orb:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            background: var(--tertiary);
+            top: 50%;
+            left: 50%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, 50px) scale(1.1); }
+            50% { transform: translate(-30px, 80px) scale(0.9); }
+            75% { transform: translate(-60px, -30px) scale(1.05); }
+        }
+
+        /* App Container */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--glow);
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 1.2rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .icon-btn:hover, .icon-btn:active {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            box-shadow: var(--glow);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: var(--glass-bg);
+            border-radius: 16px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-tab {
+            flex: 1;
+            min-width: 80px;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 12px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-tab.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--glow);
+        }
+
+        .nav-tab:not(.active):hover {
+            background: var(--glass-bg);
+            color: var(--text-primary);
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Screen */
+        .game-modes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .game-mode-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-mode-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .game-mode-card:hover::before,
+        .game-mode-card:active::before {
+            opacity: 1;
+        }
+
+        .game-mode-card:hover, .game-mode-card:active {
+            transform: translateY(-4px);
+            box-shadow: var(--glow);
+            border-color: var(--primary);
+        }
+
+        .game-mode-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: var(--gradient-primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .game-mode-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-mode-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Quick Stats */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--glass-bg);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0.25rem;
+        }
+
+        /* Play Screen - Scoreboard */
+        .scoreboard {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .player-score {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            border-radius: 20px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .player-score.active {
+            border-color: var(--primary);
+            box-shadow: var(--glow);
+        }
+
+        .player-name {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .player-name input {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: inherit;
+            text-align: center;
+            width: 100%;
+            outline: none;
+        }
+
+        .score-display {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .score-info {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .vs-badge {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        /* Dartboard SVG */
+        .dartboard-container {
+            display: flex;
+            justify-content: center;
+            padding: 1rem 0;
+        }
+
+        .dartboard-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            aspect-ratio: 1;
+        }
+
+        .dartboard {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5));
+        }
+
+        .dartboard-segment {
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .dartboard-segment:hover {
+            filter: brightness(1.3);
+        }
+
+        .dartboard-segment:active {
+            filter: brightness(1.5);
+            transform-origin: center;
+        }
+
+        /* Input Methods */
+        .input-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .input-toggle {
+            display: flex;
+            background: var(--glass-bg);
+            border-radius: 12px;
+            padding: 0.25rem;
+        }
+
+        .input-toggle button {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .input-toggle button.active {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        /* Number Pad */
+        .number-pad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+
+        .num-btn {
+            padding: 1.25rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .num-btn:hover, .num-btn:active {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: scale(1.02);
+        }
+
+        .num-btn.special {
+            background: var(--gradient-primary);
+            border: none;
+            color: white;
+        }
+
+        .num-btn.danger {
+            background: var(--danger);
+            border-color: var(--danger);
+        }
+
+        /* Quick Score Buttons */
+        .quick-scores {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+        }
+
+        .quick-score-btn {
+            padding: 0.75rem 0.5rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quick-score-btn:hover, .quick-score-btn:active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Multiplier Buttons */
+        .multiplier-row {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .mult-btn {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mult-btn.active {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .mult-btn:hover:not(.active) {
+            border-color: var(--primary-light);
+        }
+
+        /* Current Turn Display */
+        .current-turn {
+            background: var(--glass-bg);
+            border-radius: 16px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .turn-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .turn-darts {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .dart-throw {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .dart-throw.filled {
+            background: var(--gradient-primary);
+            border-color: transparent;
+        }
+
+        .turn-total {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Action Buttons */
+        .action-row {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 16px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .action-btn.primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--glow);
+        }
+
+        .action-btn.secondary {
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--glass-border);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .action-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Checkout Suggestions */
+        .checkout-suggestion {
+            background: linear-gradient(135deg, var(--success), var(--tertiary));
+            border-radius: 16px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .checkout-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .checkout-route {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        /* Practice Screen */
+        .practice-modes {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .practice-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .practice-card:hover, .practice-card:active {
+            border-color: var(--primary);
+            transform: translateX(8px);
+        }
+
+        .practice-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .practice-info {
+            flex: 1;
+        }
+
+        .practice-title {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .practice-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .practice-arrow {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* Learn Screen */
+        .learn-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .learn-section-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkout-chart {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+
+        .checkout-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 0.75rem;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .checkout-item:hover {
+            border-color: var(--primary);
+        }
+
+        .checkout-item .score {
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .checkout-item .route {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* Tips Carousel */
+        .tips-carousel {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-card {
+            background: var(--gradient-secondary);
+            border-radius: 20px;
+            padding: 1.5rem;
+            min-height: 150px;
+        }
+
+        .tip-number {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .tip-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+
+        .tip-content {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        /* Stats Screen */
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .stat-card-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 0.75rem;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-card-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-card-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* Chart Container */
+        .chart-container {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.25rem;
+        }
+
+        .chart-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .mini-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.5rem;
+            height: 100px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: var(--gradient-primary);
+            border-radius: 6px 6px 0 0;
+            min-height: 10px;
+            transition: height 0.5s ease;
+        }
+
+        /* Settings Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 200;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-medium);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px 24px 0 0;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 1.5rem;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .close-modal {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* Settings Sections */
+        .settings-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .settings-section-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Theme Grid */
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+        }
+
+        .theme-option {
+            aspect-ratio: 1;
+            border-radius: 16px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .theme-option.active {
+            border-color: white;
+            transform: scale(1.05);
+        }
+
+        .theme-option:hover:not(.active) {
+            transform: scale(1.02);
+        }
+
+        .theme-option[data-theme="default"] {
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+        }
+
+        .theme-option[data-theme="ocean"] {
+            background: linear-gradient(135deg, #0EA5E9, #06B6D4);
+        }
+
+        .theme-option[data-theme="sunset"] {
+            background: linear-gradient(135deg, #F97316, #EF4444);
+        }
+
+        .theme-option[data-theme="forest"] {
+            background: linear-gradient(135deg, #10B981, #06B6D4);
+        }
+
+        .theme-option[data-theme="neon"] {
+            background: linear-gradient(135deg, #E11D48, #A855F7);
+        }
+
+        .theme-option[data-theme="classic"] {
+            background: linear-gradient(135deg, #B45309, #DC2626);
+        }
+
+        .theme-option[data-theme="midnight"] {
+            background: linear-gradient(135deg, #FBBF24, #F97316);
+        }
+
+        .theme-name {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 0.5rem;
+            background: rgba(0,0,0,0.5);
+            font-size: 0.65rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Toggle Switch */
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--glass-bg);
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+        }
+
+        .setting-info {
+            flex: 1;
+        }
+
+        .setting-name {
+            font-weight: 600;
+        }
+
+        .setting-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .toggle-switch {
+            width: 52px;
+            height: 28px;
+            background: var(--bg-light);
+            border-radius: 14px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: var(--primary);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(24px);
+        }
+
+        /* Cricket Scoreboard */
+        .cricket-board {
+            background: var(--glass-bg);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .cricket-header {
+            display: grid;
+            grid-template-columns: 1fr 60px 1fr;
+            background: var(--bg-light);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .cricket-header > div {
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .cricket-row {
+            display: grid;
+            grid-template-columns: 1fr 60px 1fr;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .cricket-row:last-child {
+            border-bottom: none;
+        }
+
+        .cricket-cell {
+            padding: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+        }
+
+        .cricket-target {
+            background: var(--bg-light);
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .cricket-mark {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        /* Heat Map */
+        .heatmap-container {
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .heatmap {
+            width: 200px;
+            height: 200px;
+            position: relative;
+        }
+
+        /* Achievements */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .achievement {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1rem;
+            text-align: center;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        .achievement.unlocked {
+            opacity: 1;
+            border-color: var(--accent);
+        }
+
+        .achievement-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 300;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            background: var(--bg-medium);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: toastIn 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .toast.success {
+            border-color: var(--success);
+        }
+
+        .toast.error {
+            border-color: var(--danger);
+        }
+
+        .toast.checkout {
+            background: var(--gradient-success);
+            border: none;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .main-content {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .game-modes {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .modal-content {
+                border-radius: 24px;
+                margin: 2rem;
+            }
+        }
+
+        /* Animations */
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            z-index: 400;
+            animation: confettiFall 3s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                top: 100vh;
+                transform: rotate(720deg);
+            }
+        }
+
+        /* Around the Clock specific */
+        .clock-display {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .current-target {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 5rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .target-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+        }
+
+        /* Practice drill specifics */
+        .drill-progress {
+            display: flex;
+            gap: 0.25rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .drill-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .drill-dot.hit {
+            background: var(--success);
+        }
+
+        .drill-dot.miss {
+            background: var(--danger);
+        }
+
+        .drill-dot.current {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🎯</div>
+                <span class="logo-text">DartMaster</span>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleSound()" id="soundBtn" title="Toggle Sound">
+                    🔊
+                </button>
+                <button class="icon-btn" onclick="openSettings()" title="Settings">
+                    ⚙️
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs" style="margin: 0.5rem 1rem;">
+            <button class="nav-tab active" data-screen="home">Home</button>
+            <button class="nav-tab" data-screen="play">Play</button>
+            <button class="nav-tab" data-screen="practice">Practice</button>
+            <button class="nav-tab" data-screen="learn">Learn</button>
+            <button class="nav-tab" data-screen="stats">Stats</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Screen -->
+            <section class="screen active" id="homeScreen">
+                <div class="quick-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="homeAvg">0.0</div>
+                        <div class="stat-label">Avg</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="homeGames">0</div>
+                        <div class="stat-label">Games</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="homeBest">0</div>
+                        <div class="stat-label">Best</div>
+                    </div>
+                </div>
+
+                <h2 style="font-weight: 700; margin-top: 0.5rem;">Quick Play</h2>
+                <div class="game-modes">
+                    <div class="game-mode-card" onclick="startGame('501')">
+                        <div class="game-mode-icon">5️⃣</div>
+                        <div class="game-mode-title">501</div>
+                        <div class="game-mode-desc">Classic countdown</div>
+                    </div>
+                    <div class="game-mode-card" onclick="startGame('301')">
+                        <div class="game-mode-icon">3️⃣</div>
+                        <div class="game-mode-title">301</div>
+                        <div class="game-mode-desc">Quick game</div>
+                    </div>
+                    <div class="game-mode-card" onclick="startGame('cricket')">
+                        <div class="game-mode-icon">🦗</div>
+                        <div class="game-mode-title">Cricket</div>
+                        <div class="game-mode-desc">Close numbers</div>
+                    </div>
+                    <div class="game-mode-card" onclick="startGame('around')">
+                        <div class="game-mode-icon">🔄</div>
+                        <div class="game-mode-title">Around</div>
+                        <div class="game-mode-desc">Hit 1-20 + Bull</div>
+                    </div>
+                    <div class="game-mode-card" onclick="startGame('killer')">
+                        <div class="game-mode-icon">💀</div>
+                        <div class="game-mode-title">Killer</div>
+                        <div class="game-mode-desc">Multiplayer fun</div>
+                    </div>
+                    <div class="game-mode-card" onclick="startGame('custom')">
+                        <div class="game-mode-icon">✨</div>
+                        <div class="game-mode-title">Custom</div>
+                        <div class="game-mode-desc">Your rules</div>
+                    </div>
+                </div>
+
+                <div class="glass-card" style="margin-top: 0.5rem;">
+                    <h3 style="font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        💡 Tip of the Day
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;" id="dailyTip">
+                        Focus on consistent grouping before worrying about hitting specific targets. A tight group anywhere on the board shows good mechanics.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Play Screen -->
+            <section class="screen" id="playScreen">
+                <!-- Game setup will be injected here -->
+                <div id="gameSetup">
+                    <div class="glass-card">
+                        <h3 style="font-weight: 700; margin-bottom: 1rem;">Game Setup</h3>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Game Type</label>
+                            <select id="gameType" class="num-btn" style="width: 100%; text-align: left; font-size: 1rem; padding: 1rem;">
+                                <option value="501">501</option>
+                                <option value="301">301</option>
+                                <option value="701">701</option>
+                                <option value="cricket">Cricket</option>
+                                <option value="around">Around the Clock</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-bottom: 1rem;">
+                            <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Players</label>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="num-btn" onclick="setPlayers(1)" id="p1Btn" style="flex:1;">1</button>
+                                <button class="num-btn" onclick="setPlayers(2)" id="p2Btn" style="flex:1;">2</button>
+                                <button class="num-btn" onclick="setPlayers(3)" id="p3Btn" style="flex:1;">3</button>
+                                <button class="num-btn" onclick="setPlayers(4)" id="p4Btn" style="flex:1;">4</button>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 1rem;">
+                            <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Checkout Rule</label>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="num-btn" onclick="setCheckout('straight')" id="straightBtn" style="flex:1; font-size: 0.9rem;">Straight</button>
+                                <button class="num-btn" onclick="setCheckout('double')" id="doubleBtn" style="flex:1; font-size: 0.9rem;">Double Out</button>
+                                <button class="num-btn" onclick="setCheckout('master')" id="masterBtn" style="flex:1; font-size: 0.9rem;">Master</button>
+                            </div>
+                        </div>
+
+                        <button class="action-btn primary" onclick="beginGame()" style="width: 100%; margin-top: 1rem;">
+                            🎯 Start Game
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active game area -->
+                <div id="gameArea" style="display: none;">
+                    <!-- Scoreboard -->
+                    <div class="scoreboard" id="scoreboard">
+                        <!-- Dynamic scoreboard -->
+                    </div>
+
+                    <!-- Checkout suggestion -->
+                    <div class="checkout-suggestion" id="checkoutBox" style="display: none;">
+                        <div class="checkout-label">Checkout Available</div>
+                        <div class="checkout-route" id="checkoutRoute">T20 T20 D20</div>
+                    </div>
+
+                    <!-- Current turn -->
+                    <div class="current-turn">
+                        <div class="turn-label">Current Turn</div>
+                        <div class="turn-darts" id="turnDarts">
+                            <div class="dart-throw" id="dart1">-</div>
+                            <div class="dart-throw" id="dart2">-</div>
+                            <div class="dart-throw" id="dart3">-</div>
+                        </div>
+                        <div class="turn-total">Total: <span id="turnTotal">0</span></div>
+                    </div>
+
+                    <!-- Input Section -->
+                    <div class="input-section">
+                        <div class="input-toggle">
+                            <button class="active" onclick="setInputMode('pad')" id="padModeBtn">Number Pad</button>
+                            <button onclick="setInputMode('board')" id="boardModeBtn">Dartboard</button>
+                            <button onclick="setInputMode('quick')" id="quickModeBtn">Quick</button>
+                        </div>
+
+                        <!-- Number Pad Input -->
+                        <div id="padInput">
+                            <div class="multiplier-row" style="margin-bottom: 0.75rem;">
+                                <button class="mult-btn active" onclick="setMultiplier(1)" id="mult1">Single</button>
+                                <button class="mult-btn" onclick="setMultiplier(2)" id="mult2">Double</button>
+                                <button class="mult-btn" onclick="setMultiplier(3)" id="mult3">Triple</button>
+                            </div>
+                            <div class="number-pad">
+                                <button class="num-btn" onclick="inputNumber(1)">1</button>
+                                <button class="num-btn" onclick="inputNumber(2)">2</button>
+                                <button class="num-btn" onclick="inputNumber(3)">3</button>
+                                <button class="num-btn" onclick="inputNumber(4)">4</button>
+                                <button class="num-btn" onclick="inputNumber(5)">5</button>
+                                <button class="num-btn" onclick="inputNumber(6)">6</button>
+                                <button class="num-btn" onclick="inputNumber(7)">7</button>
+                                <button class="num-btn" onclick="inputNumber(8)">8</button>
+                                <button class="num-btn" onclick="inputNumber(9)">9</button>
+                                <button class="num-btn" onclick="inputNumber(0)">0</button>
+                                <button class="num-btn" onclick="inputNumber(10)">10</button>
+                                <button class="num-btn" onclick="inputNumber(11)">11</button>
+                                <button class="num-btn" onclick="inputNumber(12)">12</button>
+                                <button class="num-btn" onclick="inputNumber(13)">13</button>
+                                <button class="num-btn" onclick="inputNumber(14)">14</button>
+                                <button class="num-btn" onclick="inputNumber(15)">15</button>
+                                <button class="num-btn" onclick="inputNumber(16)">16</button>
+                                <button class="num-btn" onclick="inputNumber(17)">17</button>
+                                <button class="num-btn" onclick="inputNumber(18)">18</button>
+                                <button class="num-btn" onclick="inputNumber(19)">19</button>
+                                <button class="num-btn" onclick="inputNumber(20)">20</button>
+                                <button class="num-btn special" onclick="inputBull(25)">25</button>
+                                <button class="num-btn special" onclick="inputBull(50)">BULL</button>
+                                <button class="num-btn danger" onclick="inputMiss()">MISS</button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Input -->
+                        <div id="quickInput" style="display: none;">
+                            <div class="quick-scores" style="margin-bottom: 0.5rem;">
+                                <button class="quick-score-btn" onclick="quickScore(180)">180</button>
+                                <button class="quick-score-btn" onclick="quickScore(140)">140</button>
+                                <button class="quick-score-btn" onclick="quickScore(100)">100</button>
+                                <button class="quick-score-btn" onclick="quickScore(85)">85</button>
+                                <button class="quick-score-btn" onclick="quickScore(60)">60</button>
+                            </div>
+                            <div class="quick-scores" style="margin-bottom: 0.5rem;">
+                                <button class="quick-score-btn" onclick="quickScore(45)">45</button>
+                                <button class="quick-score-btn" onclick="quickScore(41)">41</button>
+                                <button class="quick-score-btn" onclick="quickScore(26)">26</button>
+                                <button class="quick-score-btn" onclick="quickScore(20)">20</button>
+                                <button class="quick-score-btn" onclick="quickScore(0)">0</button>
+                            </div>
+                            <input type="number" id="customScoreInput" placeholder="Enter score..." 
+                                   style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-primary); font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; text-align: center;">
+                            <button class="action-btn primary" onclick="submitCustomScore()" style="width: 100%; margin-top: 0.75rem;">
+                                Submit Score
+                            </button>
+                        </div>
+
+                        <!-- Dartboard Input -->
+                        <div id="boardInput" style="display: none;">
+                            <div class="dartboard-container">
+                                <div class="dartboard-wrapper">
+                                    <svg class="dartboard" viewBox="0 0 400 400" id="dartboardSVG">
+                                        <!-- Dartboard will be generated by JS -->
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-row">
+                        <button class="action-btn secondary" onclick="undoThrow()">
+                            ↩️ Undo
+                        </button>
+                        <button class="action-btn primary" onclick="nextPlayer()">
+                            Next Player ➡️
+                        </button>
+                    </div>
+                    <button class="action-btn secondary" onclick="endGame()" style="width: 100%; margin-top: 0.5rem;">
+                        🏁 End Game
+                    </button>
+                </div>
+
+                <!-- Cricket Board (shown for cricket games) -->
+                <div id="cricketArea" style="display: none;">
+                    <div class="cricket-board" id="cricketBoard">
+                        <!-- Cricket scoreboard generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Around the Clock (shown for around games) -->
+                <div id="aroundArea" style="display: none;">
+                    <div class="clock-display">
+                        <div class="current-target" id="currentTarget">1</div>
+                        <div class="target-label">Hit this number</div>
+                    </div>
+                    <div class="drill-progress" id="aroundProgress">
+                        <!-- Progress dots generated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice Screen -->
+            <section class="screen" id="practiceScreen">
+                <div class="glass-card">
+                    <h3 style="font-weight: 700; margin-bottom: 0.5rem;">🎯 Practice Makes Perfect</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                        Structured drills to improve specific skills
+                    </p>
+                </div>
+
+                <div class="practice-modes">
+                    <div class="practice-card" onclick="startPractice('doubles')">
+                        <div class="practice-icon">🎯</div>
+                        <div class="practice-info">
+                            <div class="practice-title">Doubles Master</div>
+                            <div class="practice-desc">Hit all doubles around the board</div>
+                        </div>
+                        <div class="practice-arrow">→</div>
+                    </div>
+
+                    <div class="practice-card" onclick="startPractice('triples')">
+                        <div class="practice-icon">🔥</div>
+                        <div class="practice-info">
+                            <div class="practice-title">Triple Threat</div>
+                            <div class="practice-desc">Master the high-scoring triples</div>
+                        </div>
+                        <div class="practice-arrow">→</div>
+                    </div>
+
+                    <div class="practice-card" onclick="startPractice('checkout')">
+                        <div class="practice-icon">🏆</div>
+                        <div class="practice-info">
+                            <div class="practice-title">Checkout Practice</div>
+                            <div class="practice-desc">Practice common finishing combos</div>
+                        </div>
+                        <div class="practice-arrow">→</div>
+                    </div>
+
+                    <div class="practice-card" onclick="startPractice('bob')">
+                        <div class="practice-icon">👁️</div>
+                        <div class="practice-info">
+                            <div class="practice-title">Bob's 27</div>
+                            <div class="practice-desc">Classic doubles consistency drill</div>
+                        </div>
+                        <div class="practice-arrow">→</div>
+                    </div>
+
+                    <div class="practice-card" onclick="startPractice('170')">
+                        <div class="practice-icon">⭐</div>
+                        <div class="practice-info">
+                            <div class="practice-title">170 Challenge</div>
+                            <div class="practice-desc">Hit the perfect checkout</div>
+                        </div>
+                        <div class="practice-arrow">→</div>
+                    </div>
+
+                    <div class="practice-card" onclick="startPractice('random')">
+                        <div class="practice-icon">🎲</div>
+                        <div class="practice-info">
+                            <div class="practice-title">Random Target</div>
+                            <div class="practice-desc">Improve accuracy everywhere</div>
+                        </div>
+                        <div class="practice-arrow">→</div>
+                    </div>
+                </div>
+
+                <!-- Practice Game Area (hidden until started) -->
+                <div id="practiceArea" style="display: none;">
+                    <div class="glass-card">
+                        <h3 id="practiceTitle" style="font-weight: 700; margin-bottom: 1rem;">Practice Mode</h3>
+                        <div class="clock-display">
+                            <div class="current-target" id="practiceTarget">T20</div>
+                            <div class="target-label" id="practiceLabel">Hit this target</div>
+                        </div>
+                        <div class="drill-progress" id="practiceProgress"></div>
+                        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                            <div class="stat-item" style="flex: 1;">
+                                <div class="stat-value" id="practiceHits">0</div>
+                                <div class="stat-label">Hits</div>
+                            </div>
+                            <div class="stat-item" style="flex: 1;">
+                                <div class="stat-value" id="practiceMisses">0</div>
+                                <div class="stat-label">Misses</div>
+                            </div>
+                            <div class="stat-item" style="flex: 1;">
+                                <div class="stat-value" id="practiceAccuracy">0%</div>
+                                <div class="stat-label">Accuracy</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="action-row">
+                        <button class="action-btn secondary" onclick="practiceHit(false)">❌ Miss</button>
+                        <button class="action-btn primary" onclick="practiceHit(true)">✅ Hit</button>
+                    </div>
+                    <button class="action-btn secondary" onclick="endPractice()" style="width: 100%; margin-top: 0.5rem;">
+                        End Practice
+                    </button>
+                </div>
+            </section>
+
+            <!-- Learn Screen -->
+            <section class="screen" id="learnScreen">
+                <div class="learn-sections">
+                    <div>
+                        <div class="learn-section-title">📊 Checkout Chart (Double Out)</div>
+                        <div class="checkout-chart" id="checkoutChart">
+                            <!-- Generated by JS -->
+                        </div>
+                        <button class="action-btn secondary" onclick="showFullCheckouts()" style="width: 100%; margin-top: 0.75rem;">
+                            View Full Chart →
+                        </button>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-number">Pro Tip #1</div>
+                        <div class="tip-title">The T20 Sweet Spot</div>
+                        <div class="tip-content">
+                            Always aim slightly left of center on T20. If you miss, you'll likely hit T20 or 20, not 1 or 5.
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="learn-section-title">🏆 Achievements</div>
+                        <div class="achievements-grid">
+                            <div class="achievement" id="ach180">
+                                <div class="achievement-icon">💎</div>
+                                <div class="achievement-name">180!</div>
+                            </div>
+                            <div class="achievement" id="achHighCo">
+                                <div class="achievement-icon">🎯</div>
+                                <div class="achievement-name">High Checkout</div>
+                            </div>
+                            <div class="achievement" id="ach9dart">
+                                <div class="achievement-icon">⭐</div>
+                                <div class="achievement-name">9 Darter</div>
+                            </div>
+                            <div class="achievement" id="ach100avg">
+                                <div class="achievement-icon">📈</div>
+                                <div class="achievement-name">100+ Avg</div>
+                            </div>
+                            <div class="achievement" id="ach10games">
+                                <div class="achievement-icon">🎮</div>
+                                <div class="achievement-name">10 Games</div>
+                            </div>
+                            <div class="achievement" id="achStreak">
+                                <div class="achievement-icon">🔥</div>
+                                <div class="achievement-name">Win Streak</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="learn-section-title">📚 Strategy Guides</div>
+                        <div class="practice-card" onclick="showGuide('setup')">
+                            <div class="practice-icon">🎯</div>
+                            <div class="practice-info">
+                                <div class="practice-title">Board Setup & Positioning</div>
+                                <div class="practice-desc">Optimal stance and alignment</div>
+                            </div>
+                            <div class="practice-arrow">→</div>
+                        </div>
+                        <div class="practice-card" onclick="showGuide('scoring')">
+                            <div class="practice-icon">🧮</div>
+                            <div class="practice-info">
+                                <div class="practice-title">Scoring Strategy</div>
+                                <div class="practice-desc">When to go for big vs safe scores</div>
+                            </div>
+                            <div class="practice-arrow">→</div>
+                        </div>
+                        <div class="practice-card" onclick="showGuide('mental')">
+                            <div class="practice-icon">🧠</div>
+                            <div class="practice-info">
+                                <div class="practice-title">Mental Game</div>
+                                <div class="practice-desc">Focus and pressure handling</div>
+                            </div>
+                            <div class="practice-arrow">→</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Screen -->
+            <section class="screen" id="statsScreen">
+                <div class="stats-overview">
+                    <div class="stat-card">
+                        <div class="stat-card-icon">🎯</div>
+                        <div class="stat-card-value" id="statAverage">0.0</div>
+                        <div class="stat-card-label">3-Dart Average</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">🏆</div>
+                        <div class="stat-card-value" id="statWins">0</div>
+                        <div class="stat-card-label">Games Won</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">⚡</div>
+                        <div class="stat-card-value" id="statHighest">0</div>
+                        <div class="stat-card-label">Highest Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">✨</div>
+                        <div class="stat-card-value" id="statCheckout">0%</div>
+                        <div class="stat-card-label">Checkout %</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-title">Recent Performance</div>
+                    <div class="mini-chart" id="performanceChart">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-title">180s & High Scores</div>
+                    <div style="display: flex; justify-content: space-around; text-align: center;">
+                        <div>
+                            <div class="stat-value" id="stat180s">0</div>
+                            <div class="stat-label">180s</div>
+                        </div>
+                        <div>
+                            <div class="stat-value" id="stat140s">0</div>
+                            <div class="stat-label">140+</div>
+                        </div>
+                        <div>
+                            <div class="stat-value" id="stat100s">0</div>
+                            <div class="stat-label">100+</div>
+                        </div>
+                        <div>
+                            <div class="stat-value" id="statTons">0</div>
+                            <div class="stat-label">Tons</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="action-btn secondary" onclick="resetStats()" style="width: 100%;">
+                    🗑️ Reset All Statistics
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Settings</h2>
+                <button class="close-modal" onclick="closeSettings()">×</button>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-section-title">🎨 Theme</div>
+                <div class="theme-grid">
+                    <div class="theme-option active" data-theme="default" onclick="setTheme('default')">
+                        <span class="theme-name">Cosmic</span>
+                    </div>
+                    <div class="theme-option" data-theme="ocean" onclick="setTheme('ocean')">
+                        <span class="theme-name">Ocean</span>
+                    </div>
+                    <div class="theme-option" data-theme="sunset" onclick="setTheme('sunset')">
+                        <span class="theme-name">Sunset</span>
+                    </div>
+                    <div class="theme-option" data-theme="forest" onclick="setTheme('forest')">
+                        <span class="theme-name">Forest</span>
+                    </div>
+                    <div class="theme-option" data-theme="neon" onclick="setTheme('neon')">
+                        <span class="theme-name">Neon</span>
+                    </div>
+                    <div class="theme-option" data-theme="classic" onclick="setTheme('classic')">
+                        <span class="theme-name">Classic</span>
+                    </div>
+                    <div class="theme-option" data-theme="midnight" onclick="setTheme('midnight')">
+                        <span class="theme-name">Midnight</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-section-title">⚙️ Preferences</div>
+                
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-name">Sound Effects</div>
+                        <div class="setting-desc">Play sounds for actions</div>
+                    </div>
+                    <div class="toggle-switch active" id="soundToggle" onclick="toggleSoundSetting()"></div>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-name">Haptic Feedback</div>
+                        <div class="setting-desc">Vibrate on inputs</div>
+                    </div>
+                    <div class="toggle-switch active" id="hapticToggle" onclick="toggleHaptic()"></div>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-name">Voice Announcements</div>
+                        <div class="setting-desc">Announce scores out loud</div>
+                    </div>
+                    <div class="toggle-switch" id="voiceToggle" onclick="toggleVoice()"></div>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-name">Auto-advance Turn</div>
+                        <div class="setting-desc">Move to next player after 3 darts</div>
+                    </div>
+                    <div class="toggle-switch active" id="autoAdvanceToggle" onclick="toggleAutoAdvance()"></div>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-name">Show Checkout Hints</div>
+                        <div class="setting-desc">Display suggested checkouts</div>
+                    </div>
+                    <div class="toggle-switch active" id="checkoutHintToggle" onclick="toggleCheckoutHints()"></div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-section-title">ℹ️ About</div>
+                <div class="glass-card" style="padding: 1rem;">
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+                        <strong>DartMaster Pro</strong> v1.0<br>
+                        The ultimate darts companion for learning, practicing, and playing.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Checkouts Modal -->
+    <div class="modal-overlay" id="checkoutsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Checkout Chart</h2>
+                <button class="close-modal" onclick="closeCheckouts()">×</button>
+            </div>
+            <div id="fullCheckoutChart" style="max-height: 60vh; overflow-y: auto;">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Guide Modal -->
+    <div class="modal-overlay" id="guideModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="guideTitle">Guide</h2>
+                <button class="close-modal" onclick="closeGuide()">×</button>
+            </div>
+            <div id="guideContent" style="line-height: 1.7; color: var(--text-secondary);">
+                <!-- Guide content -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== STATE MANAGEMENT ====================
+        const state = {
+            // Game state
+            gameMode: '501',
+            players: 1,
+            playerNames: ['Player 1', 'Player 2', 'Player 3', 'Player 4'],
+            scores: [501],
+            currentPlayer: 0,
+            currentDarts: [],
+            throwHistory: [],
+            checkoutRule: 'double',
+            gameActive: false,
+            
+            // Cricket state
+            cricketMarks: [],
+            cricketTargets: [20, 19, 18, 17, 16, 15, 25],
+            cricketScores: [],
+            
+            // Around the clock state
+            aroundTarget: 1,
+            aroundProgress: [],
+            
+            // Practice state
+            practiceMode: null,
+            practiceTargets: [],
+            practiceIndex: 0,
+            practiceHits: 0,
+            practiceMisses: 0,
+            
+            // Settings
+            soundEnabled: true,
+            hapticEnabled: true,
+            voiceEnabled: false,
+            autoAdvance: true,
+            showCheckoutHints: true,
+            theme: 'default',
+            inputMode: 'pad',
+            multiplier: 1,
+            
+            // Stats
+            stats: {
+                gamesPlayed: 0,
+                gamesWon: 0,
+                totalScore: 0,
+                totalDarts: 0,
+                highestScore: 0,
+                highest3Dart: 0,
+                checkoutAttempts: 0,
+                checkoutHits: 0,
+                oneEighties: 0,
+                oneFortiesPlus: 0,
+                oneHundredsPlus: 0,
+                tons: 0,
+                recentGames: []
+            }
+        };
+
+        // ==================== CHECKOUT DATA ====================
+        const checkouts = {
+            170: 'T20 T20 Bull',
+            167: 'T20 T19 Bull',
+            164: 'T20 T18 Bull',
+            161: 'T20 T17 Bull',
+            160: 'T20 T20 D20',
+            158: 'T20 T20 D19',
+            157: 'T20 T19 D20',
+            156: 'T20 T20 D18',
+            155: 'T20 T19 D19',
+            154: 'T20 T18 D20',
+            153: 'T20 T19 D18',
+            152: 'T20 T20 D16',
+            151: 'T20 T17 D20',
+            150: 'T20 T18 D18',
+            149: 'T20 T19 D16',
+            148: 'T20 T20 D14',
+            147: 'T20 T17 D18',
+            146: 'T20 T18 D16',
+            145: 'T20 T19 D14',
+            144: 'T20 T20 D12',
+            143: 'T20 T17 D16',
+            142: 'T20 T14 D20',
+            141: 'T20 T19 D12',
+            140: 'T20 T20 D10',
+            139: 'T20 T13 D20',
+            138: 'T20 T18 D12',
+            137: 'T20 T19 D10',
+            136: 'T20 T20 D8',
+            135: 'T20 T17 D12',
+            134: 'T20 T14 D16',
+            133: 'T20 T19 D8',
+            132: 'T20 T16 D12',
+            131: 'T20 T13 D16',
+            130: 'T20 T20 D5',
+            129: 'T19 T16 D12',
+            128: 'T18 T14 D16',
+            127: 'T20 T17 D8',
+            126: 'T19 T19 D6',
+            125: 'T20 T19 D4',
+            124: 'T20 T16 D8',
+            123: 'T19 T16 D9',
+            122: 'T18 T18 D7',
+            121: 'T20 T11 D14',
+            120: 'T20 S20 D20',
+            119: 'T19 T12 D13',
+            118: 'T20 S18 D20',
+            117: 'T20 S17 D20',
+            116: 'T20 S16 D20',
+            115: 'T20 S15 D20',
+            114: 'T20 S14 D20',
+            113: 'T20 S13 D20',
+            112: 'T20 T12 D8',
+            111: 'T20 S11 D20',
+            110: 'T20 S10 D20',
+            109: 'T20 S9 D20',
+            108: 'T20 S16 D16',
+            107: 'T19 S10 D20',
+            106: 'T20 S6 D20',
+            105: 'T20 S5 D20',
+            104: 'T18 S10 D20',
+            103: 'T19 S6 D20',
+            102: 'T20 S10 D16',
+            101: 'T17 S10 D20',
+            100: 'T20 D20',
+            99: 'T19 S10 D16',
+            98: 'T20 D19',
+            97: 'T19 D20',
+            96: 'T20 D18',
+            95: 'T19 D19',
+            94: 'T18 D20',
+            93: 'T19 D18',
+            92: 'T20 D16',
+            91: 'T17 D20',
+            90: 'T18 D18',
+            89: 'T19 D16',
+            88: 'T20 D14',
+            87: 'T17 D18',
+            86: 'T18 D16',
+            85: 'T19 D14',
+            84: 'T20 D12',
+            83: 'T17 D16',
+            82: 'T14 D20',
+            81: 'T19 D12',
+            80: 'T20 D10',
+            79: 'T13 D20',
+            78: 'T18 D12',
+            77: 'T19 D10',
+            76: 'T20 D8',
+            75: 'T17 D12',
+            74: 'T14 D16',
+            73: 'T19 D8',
+            72: 'T16 D12',
+            71: 'T13 D16',
+            70: 'T18 D8',
+            69: 'T19 D6',
+            68: 'T20 D4',
+            67: 'T17 D8',
+            66: 'T10 D18',
+            65: 'T19 D4',
+            64: 'T16 D8',
+            63: 'T13 D12',
+            62: 'T10 D16',
+            61: 'T15 D8',
+            60: 'S20 D20',
+            59: 'S19 D20',
+            58: 'S18 D20',
+            57: 'S17 D20',
+            56: 'T16 D4',
+            55: 'S15 D20',
+            54: 'S14 D20',
+            53: 'S13 D20',
+            52: 'T12 D8',
+            51: 'S11 D20',
+            50: 'S10 D20',
+            49: 'S9 D20',
+            48: 'S16 D16',
+            47: 'S15 D16',
+            46: 'S6 D20',
+            45: 'S13 D16',
+            44: 'S12 D16',
+            43: 'S11 D16',
+            42: 'S10 D16',
+            41: 'S9 D16',
+            40: 'D20',
+            39: 'S7 D16',
+            38: 'D19',
+            37: 'S5 D16',
+            36: 'D18',
+            35: 'S3 D16',
+            34: 'D17',
+            33: 'S1 D16',
+            32: 'D16',
+            31: 'S15 D8',
+            30: 'D15',
+            29: 'S13 D8',
+            28: 'D14',
+            27: 'S11 D8',
+            26: 'D13',
+            25: 'S9 D8',
+            24: 'D12',
+            23: 'S7 D8',
+            22: 'D11',
+            21: 'S5 D8',
+            20: 'D10',
+            19: 'S3 D8',
+            18: 'D9',
+            17: 'S1 D8',
+            16: 'D8',
+            15: 'S7 D4',
+            14: 'D7',
+            13: 'S5 D4',
+            12: 'D6',
+            11: 'S3 D4',
+            10: 'D5',
+            9: 'S1 D4',
+            8: 'D4',
+            7: 'S3 D2',
+            6: 'D3',
+            5: 'S1 D2',
+            4: 'D2',
+            3: 'S1 D1',
+            2: 'D1'
+        };
+
+        // Daily tips
+        const tips = [
+            "Focus on consistent grouping before worrying about hitting specific targets. A tight group anywhere on the board shows good mechanics.",
+            "The most efficient scoring area is T20-T19-T18. Master these three sections first.",
+            "When on a checkout, always have a backup plan if you miss your first dart.",
+            "Practice your doubles more than anything else - they win games.",
+            "Keep your elbow still during your throw - let your forearm do the work.",
+            "A smooth, repeatable action beats a powerful but inconsistent throw every time.",
+            "Learn to count backwards quickly - mental math is crucial in darts.",
+            "Take the same amount of time for every throw, win or lose, easy or pressure.",
+            "If you're struggling with T20, try aiming at T19 instead - the risk-reward is similar.",
+            "Always leave yourself an even number for your checkout attempt."
+        ];
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            initNavigation();
+            generateDartboard();
+            generateCheckoutChart();
+            updateStats();
+            updateHomeStats();
+            setDailyTip();
+            loadTheme();
+        });
+
+        function loadState() {
+            const saved = localStorage.getItem('dartMasterState');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                Object.assign(state.stats, parsed.stats || {});
+                state.theme = parsed.theme || 'default';
+                state.soundEnabled = parsed.soundEnabled !== false;
+                state.hapticEnabled = parsed.hapticEnabled !== false;
+                state.voiceEnabled = parsed.voiceEnabled || false;
+                state.autoAdvance = parsed.autoAdvance !== false;
+                state.showCheckoutHints = parsed.showCheckoutHints !== false;
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem('dartMasterState', JSON.stringify({
+                stats: state.stats,
+                theme: state.theme,
+                soundEnabled: state.soundEnabled,
+                hapticEnabled: state.hapticEnabled,
+                voiceEnabled: state.voiceEnabled,
+                autoAdvance: state.autoAdvance,
+                showCheckoutHints: state.showCheckoutHints
+            }));
+        }
+
+        // ==================== NAVIGATION ====================
+        function initNavigation() {
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const screen = tab.dataset.screen;
+                    switchScreen(screen);
+                    
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                });
+            });
+        }
+
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(`${screenId}Screen`).classList.add('active');
+            haptic();
+        }
+
+        // ==================== GAME SETUP ====================
+        function startGame(mode) {
+            state.gameMode = mode;
+            document.getElementById('gameType').value = mode;
+            switchScreen('play');
+            document.querySelector('[data-screen="play"]').classList.add('active');
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector('[data-screen="play"]').classList.add('active');
+            haptic();
+        }
+
+        function setPlayers(num) {
+            state.players = num;
+            ['p1Btn', 'p2Btn', 'p3Btn', 'p4Btn'].forEach((id, i) => {
+                document.getElementById(id).classList.toggle('special', i + 1 === num);
+            });
+            haptic();
+        }
+
+        function setCheckout(rule) {
+            state.checkoutRule = rule;
+            ['straightBtn', 'doubleBtn', 'masterBtn'].forEach(id => {
+                document.getElementById(id).classList.remove('special');
+            });
+            document.getElementById(rule + 'Btn').classList.add('special');
+            haptic();
+        }
+
+        function beginGame() {
+            state.gameMode = document.getElementById('gameType').value;
+            state.gameActive = true;
+            
+            // Initialize scores
+            const startScore = ['501', '301', '701'].includes(state.gameMode) 
+                ? parseInt(state.gameMode) 
+                : 0;
+            
+            state.scores = Array(state.players).fill(startScore);
+            state.currentPlayer = 0;
+            state.currentDarts = [];
+            state.throwHistory = [];
+            
+            // Cricket setup
+            if (state.gameMode === 'cricket') {
+                state.cricketMarks = Array(state.players).fill(null).map(() => 
+                    state.cricketTargets.reduce((acc, t) => ({...acc, [t]: 0}), {})
+                );
+                state.cricketScores = Array(state.players).fill(0);
+            }
+            
+            // Around the clock setup
+            if (state.gameMode === 'around') {
+                state.aroundTarget = 1;
+                state.aroundProgress = [];
+            }
+            
+            // Show game area
+            document.getElementById('gameSetup').style.display = 'none';
+            document.getElementById('gameArea').style.display = 'flex';
+            
+            // Show mode-specific areas
+            document.getElementById('cricketArea').style.display = 
+                state.gameMode === 'cricket' ? 'block' : 'none';
+            document.getElementById('aroundArea').style.display = 
+                state.gameMode === 'around' ? 'block' : 'none';
+            
+            if (state.gameMode === 'cricket') {
+                renderCricketBoard();
+            }
+            if (state.gameMode === 'around') {
+                renderAroundProgress();
+            }
+            
+            renderScoreboard();
+            updateCheckoutHint();
+            playSound('start');
+            haptic();
+        }
+
+        function endGame() {
+            state.gameActive = false;
+            document.getElementById('gameSetup').style.display = 'block';
+            document.getElementById('gameArea').style.display = 'none';
+            document.getElementById('cricketArea').style.display = 'none';
+            document.getElementById('aroundArea').style.display = 'none';
+            
+            // Update stats
+            state.stats.gamesPlayed++;
+            if (state.throwHistory.length > 0) {
+                const avgScore = state.throwHistory.reduce((a, b) => a + b, 0) / state.throwHistory.length * 3;
+                state.stats.recentGames.push(Math.round(avgScore));
+                if (state.stats.recentGames.length > 10) {
+                    state.stats.recentGames.shift();
+                }
+            }
+            
+            saveState();
+            updateStats();
+            updateHomeStats();
+            haptic();
+        }
+
+        // ==================== SCOREBOARD ====================
+        function renderScoreboard() {
+            const scoreboard = document.getElementById('scoreboard');
+            
+            if (state.players === 1) {
+                scoreboard.innerHTML = `
+                    <div class="player-score active" style="grid-column: span 3;">
+                        <div class="player-name">
+                            <input type="text" value="${state.playerNames[0]}" 
+                                   onchange="state.playerNames[0] = this.value">
+                        </div>
+                        <div class="score-display">${state.scores[0]}</div>
+                        <div class="score-info">Darts: ${state.throwHistory.length}</div>
+                    </div>
+                `;
+            } else if (state.players === 2) {
+                scoreboard.innerHTML = `
+                    <div class="player-score ${state.currentPlayer === 0 ? 'active' : ''}">
+                        <div class="player-name">
+                            <input type="text" value="${state.playerNames[0]}" 
+                                   onchange="state.playerNames[0] = this.value">
+                        </div>
+                        <div class="score-display">${state.scores[0]}</div>
+                    </div>
+                    <div class="vs-badge">VS</div>
+                    <div class="player-score ${state.currentPlayer === 1 ? 'active' : ''}">
+                        <div class="player-name">
+                            <input type="text" value="${state.playerNames[1]}" 
+                                   onchange="state.playerNames[1] = this.value">
+                        </div>
+                        <div class="score-display">${state.scores[1]}</div>
+                    </div>
+                `;
+            } else {
+                let html = '<div style="grid-column: span 3; display: flex; gap: 0.5rem; flex-wrap: wrap;">';
+                for (let i = 0; i < state.players; i++) {
+                    html += `
+                        <div class="player-score ${state.currentPlayer === i ? 'active' : ''}" style="flex: 1; min-width: 80px;">
+                            <div class="player-name" style="font-size: 0.8rem;">
+                                <input type="text" value="${state.playerNames[i]}" 
+                                       onchange="state.playerNames[${i}] = this.value" style="font-size: 0.8rem;">
+                            </div>
+                            <div class="score-display" style="font-size: 2rem;">${state.scores[i]}</div>
+                        </div>
+                    `;
+                }
+                html += '</div>';
+                scoreboard.innerHTML = html;
+            }
+        }
+
+        // ==================== INPUT HANDLING ====================
+        function setInputMode(mode) {
+            state.inputMode = mode;
+            
+            document.getElementById('padInput').style.display = mode === 'pad' ? 'block' : 'none';
+            document.getElementById('quickInput').style.display = mode === 'quick' ? 'block' : 'none';
+            document.getElementById('boardInput').style.display = mode === 'board' ? 'block' : 'none';
+            
+            document.getElementById('padModeBtn').classList.toggle('active', mode === 'pad');
+            document.getElementById('quickModeBtn').classList.toggle('active', mode === 'quick');
+            document.getElementById('boardModeBtn').classList.toggle('active', mode === 'board');
+            
+            haptic();
+        }
+
+        function setMultiplier(mult) {
+            state.multiplier = mult;
+            document.getElementById('mult1').classList.toggle('active', mult === 1);
+            document.getElementById('mult2').classList.toggle('active', mult === 2);
+            document.getElementById('mult3').classList.toggle('active', mult === 3);
+            haptic();
+        }
+
+        function inputNumber(num) {
+            if (!state.gameActive || state.currentDarts.length >= 3) return;
+            
+            let score = num * state.multiplier;
+            let label = '';
+            
+            if (num === 0) {
+                score = 0;
+                label = '0';
+            } else if (state.multiplier === 1) {
+                label = `S${num}`;
+            } else if (state.multiplier === 2) {
+                label = `D${num}`;
+            } else if (state.multiplier === 3) {
+                // Can't triple 25
+                if (num === 25) {
+                    score = 50;
+                    label = 'Bull';
+                } else {
+                    label = `T${num}`;
+                }
+            }
+            
+            recordDart(score, label);
+        }
+
+        function inputBull(score) {
+            if (!state.gameActive || state.currentDarts.length >= 3) return;
+            const label = score === 50 ? 'Bull' : '25';
+            recordDart(score, label);
+        }
+
+        function inputMiss() {
+            if (!state.gameActive || state.currentDarts.length >= 3) return;
+            recordDart(0, 'Miss');
+        }
+
+        function quickScore(score) {
+            if (!state.gameActive) return;
+            
+            // Record as a 3-dart turn
+            state.currentDarts = [
+                { score: Math.floor(score / 3), label: '-' },
+                { score: Math.floor(score / 3), label: '-' },
+                { score: score - 2 * Math.floor(score / 3), label: '-' }
+            ];
+            
+            updateTurnDisplay();
+            
+            // Auto-submit
+            if (state.autoAdvance) {
+                setTimeout(() => nextPlayer(), 300);
+            }
+            
+            haptic();
+        }
+
+        function submitCustomScore() {
+            const input = document.getElementById('customScoreInput');
+            const score = parseInt(input.value);
+            
+            if (isNaN(score) || score < 0 || score > 180) {
+                showToast('Invalid score (0-180)', 'error');
+                return;
+            }
+            
+            quickScore(score);
+            input.value = '';
+        }
+
+        function recordDart(score, label) {
+            state.currentDarts.push({ score, label });
+            state.throwHistory.push(score);
+            
+            // Update stats
+            state.stats.totalScore += score;
+            state.stats.totalDarts++;
+            if (score > state.stats.highestScore) {
+                state.stats.highestScore = score;
+            }
+            
+            updateTurnDisplay();
+            playSound('throw');
+            haptic();
+            
+            // Check for special scores
+            if (state.currentDarts.length === 3) {
+                const turnTotal = state.currentDarts.reduce((a, d) => a + d.score, 0);
+                
+                if (turnTotal === 180) {
+                    state.stats.oneEighties++;
+                    celebrate('180!');
+                } else if (turnTotal >= 140) {
+                    state.stats.oneFortiesPlus++;
+                    showToast(`${turnTotal}! 🔥`, 'success');
+                } else if (turnTotal >= 100) {
+                    state.stats.oneHundredsPlus++;
+                    state.stats.tons++;
+                }
+                
+                if (turnTotal > state.stats.highest3Dart) {
+                    state.stats.highest3Dart = turnTotal;
+                }
+                
+                if (state.autoAdvance) {
+                    setTimeout(() => nextPlayer(), 500);
+                }
+            }
+            
+            // Announce score
+            if (state.voiceEnabled && 'speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(label);
+                speechSynthesis.speak(utterance);
+            }
+            
+            saveState();
+        }
+
+        function updateTurnDisplay() {
+            for (let i = 0; i < 3; i++) {
+                const dartEl = document.getElementById(`dart${i + 1}`);
+                if (state.currentDarts[i]) {
+                    dartEl.textContent = state.currentDarts[i].label;
+                    dartEl.classList.add('filled');
+                } else {
+                    dartEl.textContent = '-';
+                    dartEl.classList.remove('filled');
+                }
+            }
+            
+            const total = state.currentDarts.reduce((a, d) => a + d.score, 0);
+            document.getElementById('turnTotal').textContent = total;
+            
+            updateCheckoutHint();
+        }
+
+        function nextPlayer() {
+            if (!state.gameActive) return;
+            
+            const turnTotal = state.currentDarts.reduce((a, d) => a + d.score, 0);
+            
+            // Apply score based on game mode
+            if (['501', '301', '701'].includes(state.gameMode)) {
+                const newScore = state.scores[state.currentPlayer] - turnTotal;
+                
+                // Check for bust
+                if (newScore < 0 || newScore === 1 || 
+                    (state.checkoutRule === 'double' && newScore === 0 && !isDoubleOut())) {
+                    showToast('Bust! 💥', 'error');
+                    playSound('bust');
+                } else {
+                    state.scores[state.currentPlayer] = newScore;
+                    
+                    // Check for win
+                    if (newScore === 0) {
+                        gameWon();
+                        return;
+                    }
+                }
+            } else if (state.gameMode === 'cricket') {
+                // Handle cricket scoring
+                handleCricketTurn();
+            } else if (state.gameMode === 'around') {
+                // Handle around the clock
+                handleAroundTurn();
+            }
+            
+            // Move to next player
+            state.currentPlayer = (state.currentPlayer + 1) % state.players;
+            state.currentDarts = [];
+            
+            renderScoreboard();
+            updateTurnDisplay();
+            playSound('next');
+            haptic();
+        }
+
+        function isDoubleOut() {
+            if (state.currentDarts.length === 0) return false;
+            const lastDart = state.currentDarts[state.currentDarts.length - 1];
+            return lastDart.label.startsWith('D') || lastDart.label === 'Bull';
+        }
+
+        function undoThrow() {
+            if (state.currentDarts.length > 0) {
+                const removed = state.currentDarts.pop();
+                state.throwHistory.pop();
+                state.stats.totalScore -= removed.score;
+                state.stats.totalDarts--;
+                updateTurnDisplay();
+                haptic();
+            }
+        }
+
+        function gameWon() {
+            state.stats.gamesWon++;
+            const winner = state.playerNames[state.currentPlayer];
+            celebrate(`${winner} Wins! 🏆`);
+            playSound('win');
+            
+            setTimeout(() => {
+                endGame();
+            }, 3000);
+        }
+
+        // ==================== CHECKOUT HINTS ====================
+        function updateCheckoutHint() {
+            if (!state.showCheckoutHints) return;
+            
+            const checkoutBox = document.getElementById('checkoutBox');
+            const currentScore = state.scores[state.currentPlayer];
+            const dartsLeft = 3 - state.currentDarts.length;
+            const turnTotal = state.currentDarts.reduce((a, d) => a + d.score, 0);
+            const remaining = currentScore - turnTotal;
+            
+            if (remaining <= 170 && remaining >= 2 && checkouts[remaining]) {
+                checkoutBox.style.display = 'block';
+                document.getElementById('checkoutRoute').textContent = checkouts[remaining];
+            } else {
+                checkoutBox.style.display = 'none';
+            }
+        }
+
+        // ==================== CRICKET ====================
+        function handleCricketTurn() {
+            state.currentDarts.forEach(dart => {
+                const num = parseInt(dart.label.replace(/[STD]/g, ''));
+                const mult = dart.label.startsWith('T') ? 3 : dart.label.startsWith('D') ? 2 : 1;
+                
+                if (state.cricketTargets.includes(num)) {
+                    const currentMarks = state.cricketMarks[state.currentPlayer][num];
+                    const newMarks = Math.min(3, currentMarks + mult);
+                    const overflow = (currentMarks + mult) - 3;
+                    
+                    state.cricketMarks[state.currentPlayer][num] = newMarks;
+                    
+                    // Score if closed and opponents not closed
+                    if (overflow > 0 && newMarks === 3) {
+                        const allClosed = state.cricketMarks.every(p => p[num] >= 3);
+                        if (!allClosed) {
+                            state.cricketScores[state.currentPlayer] += overflow * num;
+                        }
+                    }
+                }
+            });
+            
+            renderCricketBoard();
+            checkCricketWin();
+        }
+
+        function renderCricketBoard() {
+            const board = document.getElementById('cricketBoard');
+            let html = `
+                <div class="cricket-header">
+                    <div>${state.playerNames[0]}</div>
+                    <div>Target</div>
+                    <div>${state.players > 1 ? state.playerNames[1] : ''}</div>
+                </div>
+            `;
+            
+            state.cricketTargets.forEach(target => {
+                const t = target === 25 ? 'Bull' : target;
+                html += `
+                    <div class="cricket-row">
+                        <div class="cricket-cell">${renderMarks(state.cricketMarks[0][target])}</div>
+                        <div class="cricket-cell cricket-target">${t}</div>
+                        <div class="cricket-cell">${state.players > 1 ? renderMarks(state.cricketMarks[1]?.[target] || 0) : ''}</div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                <div class="cricket-row" style="background: var(--bg-light);">
+                    <div class="cricket-cell" style="font-weight: 700; font-size: 1.2rem;">${state.cricketScores[0]}</div>
+                    <div class="cricket-cell cricket-target">Score</div>
+                    <div class="cricket-cell" style="font-weight: 700; font-size: 1.2rem;">${state.players > 1 ? state.cricketScores[1] : ''}</div>
+                </div>
+            `;
+            
+            board.innerHTML = html;
+        }
+
+        function renderMarks(count) {
+            if (count === 0) return '';
+            if (count === 1) return '/';
+            if (count === 2) return 'X';
+            return '⊗';
+        }
+
+        function checkCricketWin() {
+            for (let p = 0; p < state.players; p++) {
+                const allClosed = state.cricketTargets.every(t => state.cricketMarks[p][t] >= 3);
+                if (allClosed) {
+                    const hasHighestScore = state.cricketScores[p] >= Math.max(...state.cricketScores);
+                    if (hasHighestScore) {
+                        state.currentPlayer = p;
+                        gameWon();
+                        return;
+                    }
+                }
+            }
+        }
+
+        // ==================== AROUND THE CLOCK ====================
+        function handleAroundTurn() {
+            state.currentDarts.forEach(dart => {
+                const num = parseInt(dart.label.replace(/[STD]/g, ''));
+                if (num === state.aroundTarget || (state.aroundTarget === 21 && (num === 25 || dart.label === 'Bull'))) {
+                    state.aroundProgress.push(state.aroundTarget);
+                    state.aroundTarget++;
+                    
+                    if (state.aroundTarget > 21) {
+                        gameWon();
+                        return;
+                    }
+                }
+            });
+            
+            renderAroundProgress();
+            document.getElementById('currentTarget').textContent = 
+                state.aroundTarget > 20 ? 'Bull' : state.aroundTarget;
+        }
+
+        function renderAroundProgress() {
+            const container = document.getElementById('aroundProgress');
+            let html = '';
+            for (let i = 1; i <= 21; i++) {
+                const hit = state.aroundProgress.includes(i);
+                const current = state.aroundTarget === i;
+                html += `<div class="drill-dot ${hit ? 'hit' : ''} ${current ? 'current' : ''}"></div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        // ==================== DARTBOARD ====================
+        function generateDartboard() {
+            const svg = document.getElementById('dartboardSVG');
+            const cx = 200, cy = 200;
+            const numbers = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
+            
+            // Define radii
+            const rOuter = 180;
+            const rDouble = 170;
+            const rTriple = 107;
+            const rTripleInner = 99;
+            const rSingleOuter = rDouble;
+            const rSingleMiddle = rTriple;
+            const rBull = 16;
+            const rBullOuter = 40;
+            
+            let html = '';
+            
+            // Wire circle (outer edge)
+            html += `<circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="#1a1a1a" stroke="#333" stroke-width="2"/>`;
+            
+            // Generate segments
+            const segmentAngle = 18; // degrees per segment
+            
+            numbers.forEach((num, i) => {
+                const startAngle = (i * segmentAngle - 99) * Math.PI / 180;
+                const endAngle = ((i + 1) * segmentAngle - 99) * Math.PI / 180;
+                
+                const isEven = i % 2 === 0;
+                const darkColor = '#1a1a1a';
+                const lightColor = '#f5e6c8';
+                const redColor = '#e63946';
+                const greenColor = '#2a9d8f';
+                
+                // Double ring
+                const doubleColor = isEven ? redColor : greenColor;
+                html += createSegment(cx, cy, rOuter, rDouble, startAngle, endAngle, doubleColor, 
+                    () => inputNumber(num), num, 2);
+                
+                // Outer single
+                const outerSingleColor = isEven ? darkColor : lightColor;
+                html += createSegment(cx, cy, rDouble, rTriple, startAngle, endAngle, outerSingleColor,
+                    () => inputNumber(num), num, 1);
+                
+                // Triple ring
+                const tripleColor = isEven ? redColor : greenColor;
+                html += createSegment(cx, cy, rTriple, rTripleInner, startAngle, endAngle, tripleColor,
+                    () => inputNumber(num), num, 3);
+                
+                // Inner single
+                const innerSingleColor = isEven ? darkColor : lightColor;
+                html += createSegment(cx, cy, rTripleInner, rBullOuter, startAngle, endAngle, innerSingleColor,
+                    () => inputNumber(num), num, 1);
+            });
+            
+            // Bull (25)
+            html += `<circle cx="${cx}" cy="${cy}" r="${rBullOuter}" fill="#2a9d8f" class="dartboard-segment" 
+                onclick="inputBull(25)" data-score="25"/>`;
+            
+            // Bullseye (50)
+            html += `<circle cx="${cx}" cy="${cy}" r="${rBull}" fill="#e63946" class="dartboard-segment" 
+                onclick="inputBull(50)" data-score="50"/>`;
+            
+            // Number labels
+            numbers.forEach((num, i) => {
+                const angle = (i * 18 - 90) * Math.PI / 180;
+                const x = cx + Math.cos(angle) * 195;
+                const y = cy + Math.sin(angle) * 195;
+                html += `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" 
+                    fill="var(--text-primary)" font-size="12" font-weight="700">${num}</text>`;
+            });
+            
+            svg.innerHTML = html;
+        }
+
+        function createSegment(cx, cy, rOuter, rInner, startAngle, endAngle, color, onclick, num, mult) {
+            const x1Outer = cx + Math.cos(startAngle) * rOuter;
+            const y1Outer = cy + Math.sin(startAngle) * rOuter;
+            const x2Outer = cx + Math.cos(endAngle) * rOuter;
+            const y2Outer = cy + Math.sin(endAngle) * rOuter;
+            const x1Inner = cx + Math.cos(endAngle) * rInner;
+            const y1Inner = cy + Math.sin(endAngle) * rInner;
+            const x2Inner = cx + Math.cos(startAngle) * rInner;
+            const y2Inner = cy + Math.sin(startAngle) * rInner;
+            
+            const path = `M ${x1Outer} ${y1Outer} 
+                          A ${rOuter} ${rOuter} 0 0 1 ${x2Outer} ${y2Outer} 
+                          L ${x1Inner} ${y1Inner} 
+                          A ${rInner} ${rInner} 0 0 0 ${x2Inner} ${y2Inner} Z`;
+            
+            return `<path d="${path}" fill="${color}" class="dartboard-segment" 
+                stroke="#333" stroke-width="0.5"
+                onclick="setMultiplier(${mult}); inputNumber(${num})"
+                data-score="${num * mult}"/>`;
+        }
+
+        // ==================== PRACTICE MODE ====================
+        function startPractice(mode) {
+            state.practiceMode = mode;
+            state.practiceHits = 0;
+            state.practiceMisses = 0;
+            state.practiceIndex = 0;
+            
+            // Setup targets based on mode
+            switch (mode) {
+                case 'doubles':
+                    state.practiceTargets = Array.from({length: 20}, (_, i) => `D${i + 1}`);
+                    document.getElementById('practiceTitle').textContent = '🎯 Doubles Master';
+                    break;
+                case 'triples':
+                    state.practiceTargets = ['T20', 'T19', 'T18', 'T17', 'T16', 'T15'];
+                    document.getElementById('practiceTitle').textContent = '🔥 Triple Threat';
+                    break;
+                case 'checkout':
+                    state.practiceTargets = ['D20', 'D16', 'D10', 'D8', 'D4', 'D2', 'D1', 'Bull'];
+                    document.getElementById('practiceTitle').textContent = '🏆 Checkout Practice';
+                    break;
+                case 'bob':
+                    state.practiceTargets = Array.from({length: 20}, (_, i) => `D${i + 1}`);
+                    document.getElementById('practiceTitle').textContent = "👁️ Bob's 27";
+                    break;
+                case '170':
+                    state.practiceTargets = ['T20', 'T20', 'Bull'];
+                    document.getElementById('practiceTitle').textContent = '⭐ 170 Challenge';
+                    break;
+                case 'random':
+                    state.practiceTargets = generateRandomTargets(10);
+                    document.getElementById('practiceTitle').textContent = '🎲 Random Target';
+                    break;
+            }
+            
+            // Show practice area
+            document.querySelector('.practice-modes').style.display = 'none';
+            document.getElementById('practiceArea').style.display = 'block';
+            
+            updatePracticeDisplay();
+            haptic();
+        }
+
+        function generateRandomTargets(count) {
+            const targets = [];
+            const types = ['S', 'D', 'T'];
+            for (let i = 0; i < count; i++) {
+                const type = types[Math.floor(Math.random() * 3)];
+                const num = Math.floor(Math.random() * 20) + 1;
+                targets.push(`${type}${num}`);
+            }
+            return targets;
+        }
+
+        function practiceHit(hit) {
+            if (hit) {
+                state.practiceHits++;
+                playSound('hit');
+            } else {
+                state.practiceMisses++;
+                playSound('miss');
+            }
+            
+            state.practiceIndex++;
+            
+            if (state.practiceIndex >= state.practiceTargets.length) {
+                // Practice complete
+                const accuracy = Math.round((state.practiceHits / state.practiceTargets.length) * 100);
+                showToast(`Practice Complete! ${accuracy}% Accuracy`, accuracy >= 50 ? 'success' : 'error');
+                
+                setTimeout(() => endPractice(), 2000);
+            } else {
+                updatePracticeDisplay();
+            }
+            
+            haptic();
+        }
+
+        function updatePracticeDisplay() {
+            if (state.practiceIndex < state.practiceTargets.length) {
+                document.getElementById('practiceTarget').textContent = state.practiceTargets[state.practiceIndex];
+                document.getElementById('practiceLabel').textContent = 
+                    `Target ${state.practiceIndex + 1} of ${state.practiceTargets.length}`;
+            }
+            
+            document.getElementById('practiceHits').textContent = state.practiceHits;
+            document.getElementById('practiceMisses').textContent = state.practiceMisses;
+            
+            const total = state.practiceHits + state.practiceMisses;
+            const accuracy = total > 0 ? Math.round((state.practiceHits / total) * 100) : 0;
+            document.getElementById('practiceAccuracy').textContent = `${accuracy}%`;
+            
+            // Update progress dots
+            const container = document.getElementById('practiceProgress');
+            let html = '';
+            for (let i = 0; i < state.practiceTargets.length; i++) {
+                let cls = '';
+                if (i < state.practiceIndex) {
+                    cls = i < state.practiceHits + (state.practiceIndex - state.practiceHits - state.practiceMisses) ? 'hit' : 'miss';
+                } else if (i === state.practiceIndex) {
+                    cls = 'current';
+                }
+                html += `<div class="drill-dot ${cls}"></div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function endPractice() {
+            state.practiceMode = null;
+            document.querySelector('.practice-modes').style.display = 'flex';
+            document.getElementById('practiceArea').style.display = 'none';
+        }
+
+        // ==================== LEARN SCREEN ====================
+        function generateCheckoutChart() {
+            const chart = document.getElementById('checkoutChart');
+            const common = [170, 167, 160, 140, 120, 100, 80, 60, 50, 40, 32, 16];
+            
+            let html = '';
+            common.forEach(score => {
+                html += `
+                    <div class="checkout-item" onclick="showCheckoutDetail(${score})">
+                        <div class="score">${score}</div>
+                        <div class="route">${checkouts[score]}</div>
+                    </div>
+                `;
+            });
+            chart.innerHTML = html;
+        }
+
+        function showFullCheckouts() {
+            const modal = document.getElementById('checkoutsModal');
+            const container = document.getElementById('fullCheckoutChart');
+            
+            let html = '<div class="checkout-chart" style="grid-template-columns: repeat(3, 1fr);">';
+            for (let score = 170; score >= 2; score--) {
+                if (checkouts[score]) {
+                    html += `
+                        <div class="checkout-item">
+                            <div class="score">${score}</div>
+                            <div class="route">${checkouts[score]}</div>
+                        </div>
+                    `;
+                }
+            }
+            html += '</div>';
+            container.innerHTML = html;
+            
+            modal.classList.add('active');
+        }
+
+        function closeCheckouts() {
+            document.getElementById('checkoutsModal').classList.remove('active');
+        }
+
+        function showGuide(guide) {
+            const modal = document.getElementById('guideModal');
+            const title = document.getElementById('guideTitle');
+            const content = document.getElementById('guideContent');
+            
+            const guides = {
+                setup: {
+                    title: '🎯 Board Setup & Positioning',
+                    content: `
+                        <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Oche Distance</h4>
+                        <p>Stand 7 feet 9.25 inches (2.37m) from the face of the dartboard.</p>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Board Height</h4>
+                        <p>The bullseye should be 5 feet 8 inches (1.73m) from the floor.</p>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Stance</h4>
+                        <p>Stand with your dominant foot forward, pointing toward the board. Keep your body sideways, with your throwing arm closest to the board.</p>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Grip</h4>
+                        <p>Hold the dart with 3-4 fingers near the center of gravity. The grip should be firm but relaxed - like holding an egg.</p>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Aim</h4>
+                        <p>Line up your eye, dart, and target in a straight line. Keep your elbow at a 90-degree angle and pointed at the target.</p>
+                    `
+                },
+                scoring: {
+                    title: '🧮 Scoring Strategy',
+                    content: `
+                        <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Opening Strategy</h4>
+                        <p>In 501, aim for T20 to reduce your score quickly. The T20-T19-T18 corridor is your high-value zone.</p>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Leaving Yourself Options</h4>
+                        <p>Always try to leave yourself an even number. Ideal finish numbers are: 40 (D20), 32 (D16), 36 (D18).</p>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Bogey Numbers</h4>
+                        <p>Avoid leaving: 169, 168, 166, 165, 163, 162, 159. These have no 3-dart checkout.</p>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Cover Shots</h4>
+                        <p>When missing T20, aim slightly left to hit T20, S20, or T5 instead of S1 or S5.</p>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Risk Assessment</h4>
+                        <p>Know when to go for big scores vs. setting up a checkout. Under 100? Start thinking about your finish.</p>
+                    `
+                },
+                mental: {
+                    title: '🧠 Mental Game',
+                    content: `
+                        <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Pre-Shot Routine</h4>
+                        <p>Develop a consistent routine: approach, stance, aim, breathe, throw. Same every time.</p>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Focus on Process</h4>
+                        <p>Don't think about the score or winning. Focus only on your next dart hitting its target.</p>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Handling Pressure</h4>
+                        <p>Slow down your breathing. Take the same amount of time on pressure shots as you do normally.</p>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Recovery</h4>
+                        <p>Bad dart? Let it go immediately. Each throw is independent. Reset your mind between darts.</p>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Visualization</h4>
+                        <p>Before each throw, visualize the dart hitting the target. See it, then do it.</p>
+                    `
+                }
+            };
+            
+            const g = guides[guide];
+            title.textContent = g.title;
+            content.innerHTML = g.content;
+            modal.classList.add('active');
+        }
+
+        function closeGuide() {
+            document.getElementById('guideModal').classList.remove('active');
+        }
+
+        // ==================== STATS ====================
+        function updateStats() {
+            const avg = state.stats.totalDarts > 0 
+                ? (state.stats.totalScore / state.stats.totalDarts * 3).toFixed(1) 
+                : '0.0';
+            
+            const checkoutPct = state.stats.checkoutAttempts > 0
+                ? Math.round((state.stats.checkoutHits / state.stats.checkoutAttempts) * 100)
+                : 0;
+            
+            document.getElementById('statAverage').textContent = avg;
+            document.getElementById('statWins').textContent = state.stats.gamesWon;
+            document.getElementById('statHighest').textContent = state.stats.highest3Dart;
+            document.getElementById('statCheckout').textContent = `${checkoutPct}%`;
+            document.getElementById('stat180s').textContent = state.stats.oneEighties;
+            document.getElementById('stat140s').textContent = state.stats.oneFortiesPlus;
+            document.getElementById('stat100s').textContent = state.stats.oneHundredsPlus;
+            document.getElementById('statTons').textContent = state.stats.tons;
+            
+            // Update performance chart
+            const chart = document.getElementById('performanceChart');
+            const maxVal = Math.max(...state.stats.recentGames, 100);
+            
+            let html = '';
+            const games = state.stats.recentGames.length > 0 ? state.stats.recentGames : [0, 0, 0, 0, 0];
+            games.forEach(val => {
+                const height = (val / maxVal) * 100;
+                html += `<div class="chart-bar" style="height: ${Math.max(10, height)}%;" title="${val}"></div>`;
+            });
+            chart.innerHTML = html;
+            
+            // Update achievements
+            updateAchievements();
+        }
+
+        function updateHomeStats() {
+            const avg = state.stats.totalDarts > 0 
+                ? (state.stats.totalScore / state.stats.totalDarts * 3).toFixed(1) 
+                : '0.0';
+            
+            document.getElementById('homeAvg').textContent = avg;
+            document.getElementById('homeGames').textContent = state.stats.gamesPlayed;
+            document.getElementById('homeBest').textContent = state.stats.highest3Dart;
+        }
+
+        function updateAchievements() {
+            // 180
+            if (state.stats.oneEighties > 0) {
+                document.getElementById('ach180').classList.add('unlocked');
+            }
+            // High checkout (100+)
+            if (state.stats.highestScore >= 100) {
+                document.getElementById('achHighCo').classList.add('unlocked');
+            }
+            // 100+ average
+            if (state.stats.totalDarts > 0 && (state.stats.totalScore / state.stats.totalDarts * 3) >= 100) {
+                document.getElementById('ach100avg').classList.add('unlocked');
+            }
+            // 10 games
+            if (state.stats.gamesPlayed >= 10) {
+                document.getElementById('ach10games').classList.add('unlocked');
+            }
+        }
+
+        function resetStats() {
+            if (confirm('Are you sure you want to reset all statistics? This cannot be undone.')) {
+                state.stats = {
+                    gamesPlayed: 0,
+                    gamesWon: 0,
+                    totalScore: 0,
+                    totalDarts: 0,
+                    highestScore: 0,
+                    highest3Dart: 0,
+                    checkoutAttempts: 0,
+                    checkoutHits: 0,
+                    oneEighties: 0,
+                    oneFortiesPlus: 0,
+                    oneHundredsPlus: 0,
+                    tons: 0,
+                    recentGames: []
+                };
+                saveState();
+                updateStats();
+                updateHomeStats();
+                showToast('Statistics reset', 'success');
+            }
+        }
+
+        // ==================== SETTINGS ====================
+        function openSettings() {
+            document.getElementById('settingsModal').classList.add('active');
+            haptic();
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.remove('active');
+        }
+
+        function setTheme(theme) {
+            state.theme = theme;
+            loadTheme();
+            
+            document.querySelectorAll('.theme-option').forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.theme === theme);
+            });
+            
+            saveState();
+            haptic();
+        }
+
+        function loadTheme() {
+            if (state.theme && state.theme !== 'default') {
+                document.documentElement.setAttribute('data-theme', state.theme);
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+            
+            document.querySelectorAll('.theme-option').forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.theme === (state.theme || 'default'));
+            });
+            
+            // Update toggle states
+            document.getElementById('soundToggle').classList.toggle('active', state.soundEnabled);
+            document.getElementById('hapticToggle').classList.toggle('active', state.hapticEnabled);
+            document.getElementById('voiceToggle').classList.toggle('active', state.voiceEnabled);
+            document.getElementById('autoAdvanceToggle').classList.toggle('active', state.autoAdvance);
+            document.getElementById('checkoutHintToggle').classList.toggle('active', state.showCheckoutHints);
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('soundBtn').textContent = state.soundEnabled ? '🔊' : '🔇';
+            saveState();
+        }
+
+        function toggleSoundSetting() {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('soundToggle').classList.toggle('active');
+            document.getElementById('soundBtn').textContent = state.soundEnabled ? '🔊' : '🔇';
+            saveState();
+        }
+
+        function toggleHaptic() {
+            state.hapticEnabled = !state.hapticEnabled;
+            document.getElementById('hapticToggle').classList.toggle('active');
+            saveState();
+        }
+
+        function toggleVoice() {
+            state.voiceEnabled = !state.voiceEnabled;
+            document.getElementById('voiceToggle').classList.toggle('active');
+            saveState();
+        }
+
+        function toggleAutoAdvance() {
+            state.autoAdvance = !state.autoAdvance;
+            document.getElementById('autoAdvanceToggle').classList.toggle('active');
+            saveState();
+        }
+
+        function toggleCheckoutHints() {
+            state.showCheckoutHints = !state.showCheckoutHints;
+            document.getElementById('checkoutHintToggle').classList.toggle('active');
+            saveState();
+        }
+
+        // ==================== SOUNDS & FEEDBACK ====================
+        function playSound(type) {
+            if (!state.soundEnabled) return;
+            
+            // Using Web Audio API for sounds
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            
+            switch (type) {
+                case 'throw':
+                    osc.frequency.value = 800;
+                    gain.gain.value = 0.1;
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.05);
+                    break;
+                case 'hit':
+                    osc.frequency.value = 1200;
+                    gain.gain.value = 0.1;
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.1);
+                    break;
+                case 'miss':
+                    osc.frequency.value = 200;
+                    gain.gain.value = 0.1;
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.15);
+                    break;
+                case 'bust':
+                    osc.frequency.value = 150;
+                    gain.gain.value = 0.2;
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.3);
+                    break;
+                case 'win':
+                    // Play a chord
+                    [523, 659, 784].forEach((freq, i) => {
+                        const o = ctx.createOscillator();
+                        const g = ctx.createGain();
+                        o.connect(g);
+                        g.connect(ctx.destination);
+                        o.frequency.value = freq;
+                        g.gain.value = 0.1;
+                        o.start(ctx.currentTime + i * 0.1);
+                        o.stop(ctx.currentTime + 0.5 + i * 0.1);
+                    });
+                    return;
+                case 'next':
+                    osc.frequency.value = 600;
+                    gain.gain.value = 0.08;
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.08);
+                    break;
+                case 'start':
+                    osc.frequency.value = 1000;
+                    gain.gain.value = 0.1;
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.15);
+                    break;
+            }
+        }
+
+        function haptic() {
+            if (state.hapticEnabled && navigator.vibrate) {
+                navigator.vibrate(10);
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <span>${type === 'success' ? '✓' : type === 'error' ? '✕' : '🎯'}</span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function celebrate(message) {
+            showToast(message, 'checkout');
+            
+            // Confetti
+            for (let i = 0; i < 50; i++) {
+                createConfetti();
+            }
+            
+            // Voice announcement
+            if (state.voiceEnabled && 'speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(message);
+                utterance.rate = 0.8;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['var(--primary)', 'var(--secondary)', 'var(--accent)', 'var(--success)'];
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+            confetti.style.animationDelay = Math.random() * 0.5 + 's';
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 4000);
+        }
+
+        // ==================== UTILITIES ====================
+        function setDailyTip() {
+            const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+            document.getElementById('dailyTip').textContent = tips[dayOfYear % tips.length];
+        }
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Initialize player buttons
+        setPlayers(1);
+        setCheckout('double');
+    </script>
+</body>
+</html>
